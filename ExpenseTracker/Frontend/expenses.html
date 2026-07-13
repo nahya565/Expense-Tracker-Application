@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Management - Expense Tracker</title>
+    <meta name="description" content="Add and monitor daily expenses, select payment methods, and filter by category.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Header injected by JS -->
+        <div id="navbar-container"></div>
+
+        <!-- Main Expense Layout -->
+        <div class="main-layout">
+            <!-- Left Panel: Add / Update Expense -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title" id="expense-form-title"><i class="fas fa-plus-circle"></i> Add Expense</h2>
+                </div>
+                
+                <form id="expense-form">
+                    <div class="form-group">
+                        <label for="expense-category">Category</label>
+                        <select id="expense-category" class="input-control" required>
+                            <option value="" disabled selected>Select Category</option>
+                            <!-- Dynamically loaded categories -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expense-amount">Amount (INR)</label>
+                        <input type="number" id="expense-amount" class="input-control" placeholder="e.g. 450" min="1" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expense-date">Expense Date</label>
+                        <input type="date" id="expense-date" class="input-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expense-method">Payment Method</label>
+                        <select id="expense-method" class="input-control" required>
+                            <option value="" disabled selected>Select Payment Method</option>
+                            <option value="Cash">Cash</option>
+                            <option value="UPI">UPI</option>
+                            <option value="Debit Card">Debit Card</option>
+                            <option value="Credit Card">Credit Card</option>
+                            <option value="Net Banking">Net Banking</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expense-desc">Description</label>
+                        <textarea id="expense-desc" class="input-control" rows="3" placeholder="Optional details (e.g. restaurant name)..."></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; align-items: center; margin-top: 10px;">
+                        <button type="submit" class="btn" id="expense-submit-btn">
+                            <i class="fas fa-plus"></i> Add Expense
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="resetExpenseForm()">
+                            <i class="fas fa-eraser"></i> Clear
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Panel: View Expenses -->
+            <div class="panel">
+                <div class="panel-header" style="flex-wrap: wrap; gap: 15px;">
+                    <h2 class="panel-title"><i class="fas fa-history"></i> Expense Ledger</h2>
+                    
+                    <!-- Category filter bar -->
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <label for="filter-category" style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600; text-transform: uppercase;">Filter:</label>
+                        <select id="filter-category" class="input-control" style="padding: 6px 12px; font-size: 0.85rem; width: auto; min-width: 150px; background: rgba(0,0,0,0.2);">
+                            <option value="">All Categories</option>
+                            <!-- Dynamically loaded categories -->
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="table-wrapper">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Method</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expense-list">
+                            <!-- Expense list loaded dynamically -->
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: var(--text-secondary); padding: 30px;">
+                                    <i class="fas fa-spinner fa-spin" style="margin-right: 8px;"></i> Compiling ledger...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

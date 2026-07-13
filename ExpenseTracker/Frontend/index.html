@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - Premium Personal Finance Manager</title>
+    <meta name="description" content="Take control of your personal finances. Record income, monitor expenses, manage budgets, and analyze spending patterns.">
+    
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Header injected by JS -->
+        <div id="navbar-container"></div>
+
+        <!-- Main Hero Landing -->
+        <div class="hero-section">
+            <h1 class="hero-title">Master Your Wealth.<br>Simplify Your Expenses.</h1>
+            <p class="hero-desc">
+                An elegant, modern platform designed to help you track incomes, log daily expenses, construct responsive category caps, and keep savings aligned with your budget.
+            </p>
+            
+            <div id="welcome-user-text" style="font-size: 1.3rem; font-weight: 600; margin-bottom: 25px; background: linear-gradient(135deg, #a78bfa 0%, #6366f1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></div>
+            
+            <div id="home-summary-card" class="stat-card" style="max-width: 700px; margin: 0 auto; display: inline-block; width: 100%;">
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <a href="login.html" class="btn"><i class="fas fa-sign-in-alt"></i> Login to Your Account</a>
+                    <a href="register.html" class="btn btn-secondary"><i class="fas fa-user-plus"></i> Create Free Account</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span>RECORD INCOME</span>
+                    <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--color-income);"><i class="fas fa-wallet"></i></div>
+                </div>
+                <h3 style="margin: 10px 0;">Income Streams</h3>
+                <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5;">
+                    Log salary, dividends, freelance gigs, and gifts. Organize all revenue sources into a clean ledger history.
+                </p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span>TRACK SPENDING</span>
+                    <div class="stat-icon" style="background: rgba(244, 63, 94, 0.1); color: var(--color-expense);"><i class="fas fa-receipt"></i></div>
+                </div>
+                <h3 style="margin: 10px 0;">Expense Categorization</h3>
+                <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5;">
+                    Log payment methods (Cash, UPI, Cards) and categories like food, rent, or utilities to audit where every penny flows.
+                </p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span>LIMIT CONTROLS</span>
+                    <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--color-warning);"><i class="fas fa-bell"></i></div>
+                </div>
+                <h3 style="margin: 10px 0;">Smart Budget Warnings</h3>
+                <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5;">
+                    Define monthly target thresholds. Receive real-time alerts when categories breach their assigned limitations.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>

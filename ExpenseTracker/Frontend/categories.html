@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - Expense Tracker</title>
+    <meta name="description" content="Manage transaction categories and set monthly spending caps.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Header injected by JS -->
+        <div id="navbar-container"></div>
+
+        <!-- Main Categories Layout -->
+        <div class="main-layout">
+            <!-- Left Panel: Add / Update Category -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title" id="category-form-title"><i class="fas fa-plus-circle"></i> Add Category</h2>
+                </div>
+                
+                <form id="category-form">
+                    <div class="form-group">
+                        <label for="category-name">Category Name</label>
+                        <input type="text" id="category-name" class="input-control" placeholder="e.g. Food, Travel, Rent, Utilities" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category-limit">Monthly Limit (INR)</label>
+                        <input type="number" id="category-limit" class="input-control" placeholder="e.g. 8000" min="1" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category-desc">Description</label>
+                        <textarea id="category-desc" class="input-control" rows="3" placeholder="Description of items in this category..."></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; align-items: center; margin-top: 10px;">
+                        <button type="submit" class="btn" id="category-submit-btn">
+                            <i class="fas fa-plus"></i> Add Category
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="resetCategoryForm()">
+                            <i class="fas fa-eraser"></i> Clear
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Panel: View Categories -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i class="fas fa-tags"></i> Registered Categories</h2>
+                </div>
+                
+                <div class="table-wrapper">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Category Name</th>
+                                <th>Description</th>
+                                <th>Monthly Limit</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="category-list">
+                            <!-- Categories loaded dynamically -->
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: var(--text-secondary); padding: 30px;">
+                                    <i class="fas fa-spinner fa-spin" style="margin-right: 8px;"></i> Accessing categories...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

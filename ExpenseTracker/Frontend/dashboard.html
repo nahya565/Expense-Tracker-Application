@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Expense Tracker</title>
+    <meta name="description" content="View financial summaries, recent transactions, and category budgets in real-time.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Header injected by JS -->
+        <div id="navbar-container"></div>
+
+        <!-- 3 Dashboard Stat Cards -->
+        <div class="dashboard-grid">
+            <div class="stat-card income">
+                <div class="stat-header">
+                    <span>TOTAL INCOME</span>
+                    <div class="stat-icon"><i class="fas fa-wallet"></i></div>
+                </div>
+                <div class="stat-val" id="dash-income">₹0.00</div>
+                <div class="stat-detail">Total earnings and positive cashflow</div>
+            </div>
+
+            <div class="stat-card expense">
+                <div class="stat-header">
+                    <span>TOTAL EXPENSES</span>
+                    <div class="stat-icon"><i class="fas fa-credit-card"></i></div>
+                </div>
+                <div class="stat-val" id="dash-expenses">₹0.00</div>
+                <div class="stat-detail">Total spendings logged this period</div>
+            </div>
+
+            <div class="stat-card savings">
+                <div class="stat-header">
+                    <span>NET SAVINGS</span>
+                    <div class="stat-icon"><i class="fas fa-piggy-bank"></i></div>
+                </div>
+                <div class="stat-val" id="dash-savings">₹0.00</div>
+                <div class="stat-detail">Current savings balance (Income - Expense)</div>
+            </div>
+        </div>
+
+        <!-- Main Analytics Section -->
+        <div class="main-layout" style="margin-bottom: 30px;">
+            <!-- Left Panel: Recent Transactions -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i class="fas fa-history"></i> Recent Transactions</h2>
+                    <div style="font-size: 0.85rem; color: var(--text-secondary);">Last 5 activities</div>
+                </div>
+                <div class="table-wrapper">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Source/Category</th>
+                                <th>Type</th>
+                                <th style="text-align: right;">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-transactions">
+                            <!-- Transactions dynamic load -->
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: var(--text-secondary); padding: 30px;">
+                                    <i class="fas fa-spinner fa-spin" style="margin-right: 8px;"></i> Loading ledger...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right Panel: Category Progress & Circular Spend Chart -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i class="fas fa-chart-pie"></i> Spending Limit Analytics</h2>
+                </div>
+                
+                <div style="display: flex; gap: 20px; align-items: center; justify-content: center; flex-wrap: wrap;">
+                    <!-- Circular progress chart showing expense percentage -->
+                    <div class="chart-container" style="flex: 1; min-width: 150px;">
+                        <svg viewBox="0 0 36 36" class="circular-chart expense">
+                            <path class="circle-bg"
+                                d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <path id="expense-circle" class="circle"
+                                stroke-dasharray="0, 100"
+                                d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <text x="18" y="20.35" class="percentage" id="expense-pct-text">0%</text>
+                        </svg>
+                        <div style="text-align: center; font-size: 0.8rem; color: var(--text-secondary); margin-top: 10px; font-weight: 500;">
+                            Expense ratio of income
+                        </div>
+                    </div>
+
+                    <!-- Category budgets list -->
+                    <div style="flex: 2; width: 100%; display: flex; flex-direction: column; gap: 15px;" id="dash-categories">
+                        <!-- Progress limits dynamic load -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
